@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{363898BF-ABF4-47CD-B731-B26406052A66}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="project\MvvmObserverVCL.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="project\ObserverDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="tests\ObserverTests.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="MvvmObserverVCL">
+        <MSBuild Projects="project\MvvmObserverVCL.dproj"/>
+    </Target>
+    <Target Name="MvvmObserverVCL:Clean">
+        <MSBuild Projects="project\MvvmObserverVCL.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="MvvmObserverVCL:Make">
+        <MSBuild Projects="project\MvvmObserverVCL.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ObserverDemo">
+        <MSBuild Projects="project\ObserverDemo.dproj"/>
+    </Target>
+    <Target Name="ObserverDemo:Clean">
+        <MSBuild Projects="project\ObserverDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ObserverDemo:Make">
+        <MSBuild Projects="project\ObserverDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ObserverTests">
+        <MSBuild Projects="tests\ObserverTests.dproj"/>
+    </Target>
+    <Target Name="ObserverTests:Clean">
+        <MSBuild Projects="tests\ObserverTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ObserverTests:Make">
+        <MSBuild Projects="tests\ObserverTests.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="MvvmObserverVCL;ObserverDemo;ObserverTests"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="MvvmObserverVCL:Clean;ObserverDemo:Clean;ObserverTests:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="MvvmObserverVCL:Make;ObserverDemo:Make;ObserverTests:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
